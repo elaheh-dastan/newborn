@@ -9,7 +9,7 @@ import (
 // gradient descent
 
 func TestPolynomial_valueOfCurve(t *testing.T) {
-	p := &Polynomial{
+	p := &Polynomial[float64]{
 		Bias: 2,
 		Coefficients: [][]float64{
 			{3, 2, 1},
@@ -30,7 +30,7 @@ func TestPolynomial_valueOfCurve(t *testing.T) {
 }
 
 func TestPolynomial_derivativeOfCostFunction(t *testing.T) {
-	p := &Polynomial{
+	p := &Polynomial[float64]{
 		Bias: 2,
 		Coefficients: [][]float64{
 			{3, 2, 1},
@@ -65,7 +65,7 @@ func TestPolynomial_derivativeOfCostFunction(t *testing.T) {
 }
 
 func TestPolynomial_gradientDescent(t *testing.T) {
-	p := &Polynomial{
+	p := &Polynomial[float64]{
 		Bias: 2,
 		Coefficients: [][]float64{
 			{3, 2, 1},

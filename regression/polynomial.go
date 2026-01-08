@@ -2,21 +2,22 @@ package regression
 
 import (
 	"math"
-	"math/rand"
-	"time"
+	"math/rand/v2"
+
+	"github.com/elahe-dastan/newborn/numeric"
 )
 
-type Polynomial struct {
-	Bias         float64
-	Coefficients [][]float64
+type Polynomial[F numeric.Float] struct {
+	Bias         F
+	Coefficients [][]F
 }
 
-func New() *Polynomial {
-	return &Polynomial{}
+func New[F numeric.Float]() *Polynomial[F] {
+	return &Polynomial[F]{}
 }
 
 // The model starts to learn
-func (p *Polynomial) Train(features [][]float64, values []float64, degree int, learningRate float64, steps int, lambda float64) {
+func (p *Polynomial[F]) Train(features [][]F, values []F, degree int, learningRate F, steps int, lambda F) {
 	if len(features) != len(values) {
 		panic("number of data and number of values should be the same")
 	}
@@ -30,56 +31,54 @@ func (p *Polynomial) Train(features [][]float64, values []float64, degree int, l
 
 }
 
-func (p *Polynomial) derivativeOfCostFunction(features [][]float64, values []float64, lambda float64) (float64, [][]float64) {
+func (p *Polynomial[F]) derivativeOfCostFunction(features [][]F, values []F, lambda F) (F, [][]F) {
 	m := len(features)
 
-	sigma := float64(0)
+	sigma := F(0)
 	for i := 0; i < m; i++ {
 		sigma += p.valueOfCurve(features[i]) - values[i]
 	}
 
-	d_bias := float64(1) / float64(m) * sigma
+	dBias := F(1) / F(m) * sigma
 
-	derivatives := make([][]float64, len(p.Coefficients))
+	derivatives := make([][]F, len(p.Coefficients))
 
-	for k, _ := range derivatives {
-		d := make([]float64, len(p.Coefficients[0]))
+	for k := range derivatives {
+		d := make([]F, len(p.Coefficients[0]))
 		for j := range d {
-			sigma := float64(0)
+			sigma := F(0)
 			for i := 0; i < m; i++ {
-				sigma += (p.valueOfCurve(features[i]) - values[i]) * math.Pow(features[i][j], float64(k+1))
+				sigma += (p.valueOfCurve(features[i]) - values[i]) * F(math.Pow(float64(features[i][j]), float64(k+1)))
 			}
-			d[j] = float64(1) / float64(m) * (sigma + lambda * p.Coefficients[k][j])
+			d[j] = F(1) / F(m) * (sigma + lambda*p.Coefficients[k][j])
 		}
 		derivatives[k] = d
 	}
 
-	return d_bias, derivatives
+	return dBias, derivatives
 }
 
-func (p *Polynomial) valueOfCurve(features []float64) float64 {
+func (p *Polynomial[F]) valueOfCurve(features []F) F {
 	v := p.Bias
 
 	for i, c := range p.Coefficients {
 		for j, f := range features {
-			v += c[j] * math.Pow(f, float64(i+1))
+			v += c[j] * F(math.Pow(float64(f), float64(i+1)))
 		}
 	}
 
 	return v
 }
 
-func (p *Polynomial) setRandomVariables(degree int, numOfVariables int) {
+func (p *Polynomial[F]) setRandomVariables(degree int, numOfVariables int) {
 	// bias is set to a random number between -10 and 10
-	rand.Seed(time.Now().UnixNano())
-	bias := float64(rand.Intn(20) - 10)
+	bias := F(rand.IntN(20) - 10)
 
-	coefficients := make([][]float64, degree)
+	coefficients := make([][]F, degree)
 	for i := range coefficients {
-		c := make([]float64, numOfVariables)
+		c := make([]F, numOfVariables)
 		for j := range c {
-			rand.Seed(time.Now().UnixNano())
-			c[j] = float64(rand.Intn(20) - 10)
+			c[j] = F(rand.IntN(20) - 10)
 		}
 		coefficients[i] = c
 	}
@@ -88,13 +87,13 @@ func (p *Polynomial) setRandomVariables(degree int, numOfVariables int) {
 	p.Coefficients = coefficients
 }
 
-func (p *Polynomial) gradientDescent(features [][]float64, values []float64, learningRate float64, lambda float64) {
-	d_bias, d_coefficients := p.derivativeOfCostFunction(features, values, lambda)
-	p.Bias -= learningRate * d_bias
+func (p *Polynomial[F]) gradientDescent(features [][]F, values []F, learningRate F, lambda F) {
+	dBias, dCoefficients := p.derivativeOfCostFunction(features, values, lambda)
+	p.Bias -= learningRate * dBias
 
 	for m, c := range p.Coefficients {
 		for n := range c {
-			p.Coefficients[m][n] -= learningRate * d_coefficients[m][n]
+			p.Coefficients[m][n] -= learningRate * dCoefficients[m][n]
 		}
 	}
 }
