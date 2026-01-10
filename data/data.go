@@ -1,14 +1,16 @@
 package data
 
 import (
-	"gonum.org/v1/plot"
-	"gonum.org/v1/plot/vg"
-	"io/ioutil"
+	"encoding/csv"
 	"log"
 	"os"
-	"strings"
+	"strconv"
 
+	"gonum.org/v1/plot"
 	"gonum.org/v1/plot/plotter"
+	"gonum.org/v1/plot/vg"
+
+	"github.com/elahe-dastan/newborn/numeric"
 )
 
 // Reads CSV data from the path given and returns the headers and data
@@ -20,50 +22,58 @@ func ReadCSVData(path string) ([]string, map[string][]string) {
 
 	defer f.Close()
 
-	dataAsBytes, err := ioutil.ReadAll(f)
+	records, err := csv.NewReader(f).ReadAll()
 	if err != nil {
-		log.Println(err)
+		panic(err)
 	}
 
-	dataAsText := string(dataAsBytes)
+	headers := records[0]
+	rows := records[1:]
 
-	lines := strings.Split(dataAsText, "\n")
-
-	headers := strings.Split(lines[0], ",")
-	linesOfData := lines[1:]
-
-	content := make(map[string][]string)
-
+	content := make(map[string][]string, len(headers))
 	for _, h := range headers {
-		content[h] = make([]string, len(linesOfData))
+		content[h] = make([]string, len(rows))
 	}
 
-	for i, l := range linesOfData {
-		d := strings.Split(l, ",")
+	for i, row := range rows {
 		for j, h := range headers {
-			content[h][i] = d[j]
+			content[h][i] = row[j]
 		}
 	}
 
 	return headers, content
 }
 
+// ParseColumn converts a column of strings, such as one returned by
+// ReadCSVData, into a numeric slice of type F.
+func ParseColumn[F numeric.Float](values []string) ([]F, error) {
+	result := make([]F, len(values))
+
+	for i, v := range values {
+		f, err := strconv.ParseFloat(v, 64)
+		if err != nil {
+			return nil, err
+		}
+
+		result[i] = F(f)
+	}
+
+	return result, nil
+}
+
 // Gets x and y array, plot it and saves it to a png a file with the name given
-func ScatterPlot(x []float64, y []float64, xAxisName string, yAxisName string, name string) {
+func ScatterPlot[F numeric.Float](x []F, y []F, xAxisName string, yAxisName string, name string) {
 	if len(x) != len(y) {
 		panic("len of x array and y array should be the same")
 	}
 
 	pts := make(plotter.XYs, len(x))
 	for i := range pts {
-		pts[i].X = x[i]
-		pts[i].Y = y[i]
+		pts[i].X = float64(x[i])
+		pts[i].Y = float64(y[i])
 	}
 
-	p, err := plot.New()
-	if err != nil {
-		log.Fatal(err)
-	}
+	p := plot.New()
 
 	p.Title.Text = "ML dataset"
 	p.X.Label.Text = xAxisName
