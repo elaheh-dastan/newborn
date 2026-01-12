@@ -2,21 +2,24 @@ package main
 
 import (
 	"fmt"
+	"strconv"
+
 	"github.com/elahe-dastan/newborn/data"
 	"github.com/elahe-dastan/newborn/knn"
-	"strconv"
 )
 
 func main() {
 	//headers, content := data.ReadCSVData("./data/dataset_test.csv")
 	//fmt.Println(headers)
 	//
-	//x := make([]float64, len(content[headers[0]]))
-	//y := make([]float64, len(content[headers[1]]))
+	//x, err := data.ParseColumn[float64](content[headers[0]])
+	//if err != nil {
+	//	log.Fatal(err)
+	//}
 	//
-	//for i := 0; i < len(content[headers[0]]); i++ {
-	//	x[i], _ = strconv.ParseFloat(content[headers[0]][i], 64)
-	//	y[i], _ = strconv.ParseFloat(content[headers[1]][i], 64)
+	//y, err := data.ParseColumn[float64](content[headers[1]])
+	//if err != nil {
+	//	log.Fatal(err)
 	//}
 	//
 	//data.ScatterPlot(x, y, headers[0], headers[1], "example")
@@ -31,12 +34,12 @@ func main() {
 	//	features[i] = f
 	//}
 	//
-	//values := make([]float64, len(content[headers[0]]))
-	//for i := range values {
-	//	values[i],_ = strconv.ParseFloat(content[headers[len(headers) - 1]][i], 64)
+	//values, err := data.ParseColumn[float64](content[headers[len(headers)-1]])
+	//if err != nil {
+	//	log.Fatal(err)
 	//}
 
-	//p := &regression.Polynomial{
+	//p := &regression.Polynomial[float64]{
 	//	Bias: 2,
 	//	Coefficients: [][]float64{
 	//		{3, 2, 1},
@@ -44,7 +47,7 @@ func main() {
 	//		{4, 6, 2}},
 	//}
 
-	//p := regression.New()
+	//p := regression.New[float64]()
 	//features := [][]float64{
 	//	{1, 4},
 	//	{2, 6},
@@ -82,7 +85,7 @@ func main() {
 		labels[i], _ = strconv.Atoi(content[headers[len(headers)-1]][i])
 	}
 
-	newData := []float64{57.0,1.0,4.0,140.0,192.0,0.0,0.0,148.0,0.0,0.4,2.0,0.0,6.0}
+	newData := []float64{57.0, 1.0, 4.0, 140.0, 192.0, 0.0, 0.0, 148.0, 0.0, 0.4, 2.0, 0.0, 6.0}
 
 	label := knn.KNN(currentData, labels, newData, 3)
 	fmt.Println(label)
