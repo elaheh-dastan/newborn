@@ -43,3 +43,24 @@ func MSE[F numeric.Float](predicted []F, actual []F) float64 {
 
 	return sum / float64(len(actual))
 }
+
+// ConfusionMatrix returns, for each actual label, a count of how many times
+// each predicted label occurred: matrix[actual][predicted] = count.
+func ConfusionMatrix[L comparable](predicted []L, actual []L) map[L]map[L]int {
+	if len(predicted) != len(actual) {
+		panic("predicted and actual must have the same length")
+	}
+
+	matrix := make(map[L]map[L]int)
+
+	for i := range actual {
+		row, ok := matrix[actual[i]]
+		if !ok {
+			row = make(map[L]int)
+			matrix[actual[i]] = row
+		}
+		row[predicted[i]]++
+	}
+
+	return matrix
+}
