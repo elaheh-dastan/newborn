@@ -3,6 +3,7 @@
 package preprocessing
 
 import (
+	"math"
 	"math/rand/v2"
 
 	"github.com/elahe-dastan/newborn/numeric"
@@ -50,4 +51,50 @@ func TrainTestSplit[F numeric.Float, L comparable](features [][]F, labels []L, t
 	}
 
 	return trainX, trainY, testX, testY
+}
+
+// Standardize returns a copy of data scaled per column to zero mean and unit
+// variance (z-score normalization).
+func Standardize[F numeric.Float](data [][]F) [][]F {
+	if len(data) == 0 {
+		return nil
+	}
+
+	numCols := len(data[0])
+	means := make([]float64, numCols)
+	stddevs := make([]float64, numCols)
+
+	for _, row := range data {
+		for j, v := range row {
+			means[j] += float64(v)
+		}
+	}
+	for j := range means {
+		means[j] /= float64(len(data))
+	}
+
+	for _, row := range data {
+		for j, v := range row {
+			d := float64(v) - means[j]
+			stddevs[j] += d * d
+		}
+	}
+	for j := range stddevs {
+		stddevs[j] = math.Sqrt(stddevs[j] / float64(len(data)))
+	}
+
+	result := make([][]F, len(data))
+	for i, row := range data {
+		scaled := make([]F, numCols)
+		for j, v := range row {
+			if stddevs[j] == 0 {
+				scaled[j] = 0
+				continue
+			}
+			scaled[j] = F((float64(v) - means[j]) / stddevs[j])
+		}
+		result[i] = scaled
+	}
+
+	return result
 }
