@@ -98,3 +98,46 @@ func Standardize[F numeric.Float](data [][]F) [][]F {
 
 	return result
 }
+
+// MinMaxScale returns a copy of data scaled per column into the [0, 1] range.
+func MinMaxScale[F numeric.Float](data [][]F) [][]F {
+	if len(data) == 0 {
+		return nil
+	}
+
+	numCols := len(data[0])
+	mins := make([]float64, numCols)
+	maxs := make([]float64, numCols)
+	for j := range mins {
+		mins[j] = float64(data[0][j])
+		maxs[j] = float64(data[0][j])
+	}
+
+	for _, row := range data {
+		for j, v := range row {
+			f := float64(v)
+			if f < mins[j] {
+				mins[j] = f
+			}
+			if f > maxs[j] {
+				maxs[j] = f
+			}
+		}
+	}
+
+	result := make([][]F, len(data))
+	for i, row := range data {
+		scaled := make([]F, numCols)
+		for j, v := range row {
+			rangeJ := maxs[j] - mins[j]
+			if rangeJ == 0 {
+				scaled[j] = 0
+				continue
+			}
+			scaled[j] = F((float64(v) - mins[j]) / rangeJ)
+		}
+		result[i] = scaled
+	}
+
+	return result
+}
