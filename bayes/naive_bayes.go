@@ -1,7 +1,11 @@
 // Package bayes provides Naive Bayes classifiers.
 package bayes
 
-import "github.com/elahe-dastan/newborn/numeric"
+import (
+	"math"
+
+	"github.com/elahe-dastan/newborn/numeric"
+)
 
 type classStats struct {
 	prior    float64
@@ -55,7 +59,10 @@ func (nb *GaussianNB[F, L]) Fit(features [][]F, labels []L) {
 			}
 		}
 		for j := range variance {
-			variance[j] /= float64(len(rows))
+			// add a small smoothing term so a feature that's constant
+			// within a class doesn't produce a zero variance (and thus
+			// a divide-by-zero in the Gaussian density).
+			variance[j] = variance[j]/float64(len(rows)) + 1e-9
 		}
 
 		nb.classes[label] = &classStats{
@@ -64,4 +71,30 @@ func (nb *GaussianNB[F, L]) Fit(features [][]F, labels []L) {
 			variance: variance,
 		}
 	}
+}
+
+// Predict returns the class with the highest posterior probability for
+// features, computed (in log space, for numerical stability) as
+// log(prior) + sum_j log(N(feature_j; mean_j, variance_j)).
+func (nb *GaussianNB[F, L]) Predict(features []F) L {
+	var best L
+	bestScore := math.Inf(-1)
+
+	for label, stats := range nb.classes {
+		score := math.Log(stats.prior)
+		for j, f := range features {
+			score += gaussianLogPDF(float64(f), stats.mean[j], stats.variance[j])
+		}
+
+		if score > bestScore {
+			bestScore = score
+			best = label
+		}
+	}
+
+	return best
+}
+
+func gaussianLogPDF(x, mean, variance float64) float64 {
+	return -0.5*math.Log(2*math.Pi*variance) - (x-mean)*(x-mean)/(2*variance)
 }
