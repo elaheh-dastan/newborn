@@ -68,3 +68,22 @@ func TestKNN_Generics(t *testing.T) {
 
 	assert.Equal(t, "a", res)
 }
+
+func TestKNN_PanicsOnMismatchedLengths(t *testing.T) {
+	assert.Panics(t, func() {
+		KNN([][]float64{{1, 2}}, []int{1, 2}, []float64{1, 2}, 1)
+	})
+}
+
+func TestKNN_PanicsOnInvalidK(t *testing.T) {
+	currentData := [][]float64{{1}, {2}, {3}}
+	labels := []int{1, 2, 3}
+
+	assert.Panics(t, func() {
+		KNN(currentData, labels, []float64{1}, 0)
+	})
+
+	assert.Panics(t, func() {
+		KNN(currentData, labels, []float64{1}, 4)
+	})
+}
