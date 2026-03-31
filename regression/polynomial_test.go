@@ -85,3 +85,11 @@ func TestPolynomial_gradientDescent(t *testing.T) {
 	assert.Equal(t, -1416.3333333333333, p.Bias)
 	assert.Equal(t, -326039.3333333333333, p.Coefficients[2][1])
 }
+
+func TestPolynomial_Train_PanicsOnMismatchedLengths(t *testing.T) {
+	p := New[float64]()
+
+	assert.Panics(t, func() {
+		p.Train([][]float64{{1, 2}}, []float64{1, 2}, 1, 0.01, 10, 0)
+	})
+}
