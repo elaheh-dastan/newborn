@@ -1,9 +1,9 @@
 package regression
 
 import (
-	"github.com/stretchr/testify/assert"
-	"math"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 // gradient descent
@@ -23,8 +23,8 @@ func TestPolynomial_valueOfCurve(t *testing.T) {
 	// bias + c00 * x0 + c01 * x1 + c02 * x2 + c10 * x0 ^ 2 + c11 * x1 ^ 2 + c12 * x2 ^ 2 + c20 * x0 ^ 3 + c21 * x1 ^ 3 + c22 * x2 ^ 3
 	expectedValue := p.Bias +
 		p.Coefficients[0][0]*features[0] + p.Coefficients[0][1]*features[1] + p.Coefficients[0][2]*features[2] +
-		p.Coefficients[1][0]*math.Pow(features[0], 2) + p.Coefficients[1][1]*math.Pow(features[1], 2) + p.Coefficients[1][2]*math.Pow(features[2], 2) +
-		p.Coefficients[2][0]*math.Pow(features[0], 3) + p.Coefficients[2][1]*math.Pow(features[1], 3) + p.Coefficients[2][2]*math.Pow(features[2], 3)
+		p.Coefficients[1][0]*features[0]*features[0] + p.Coefficients[1][1]*features[1]*features[1] + p.Coefficients[1][2]*features[2]*features[2] +
+		p.Coefficients[2][0]*features[0]*features[0]*features[0] + p.Coefficients[2][1]*features[1]*features[1]*features[1] + p.Coefficients[2][2]*features[2]*features[2]*features[2]
 
 	assert.Equal(t, expectedValue, p.valueOfCurve(features))
 }

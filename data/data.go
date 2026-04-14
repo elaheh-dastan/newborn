@@ -20,7 +20,9 @@ func ReadCSVData(path string) ([]string, map[string][]string) {
 		panic(err)
 	}
 
-	defer f.Close()
+	defer func() {
+		_ = f.Close()
+	}()
 
 	records, err := csv.NewReader(f).ReadAll()
 	if err != nil {
