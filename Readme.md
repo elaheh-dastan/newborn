@@ -86,3 +86,57 @@ func main() {
 ```
 0
 ```
+
+# Metrics
+The `metrics` package has a few small helpers for evaluating a trained model: `Accuracy` for
+classification, `MSE` for regression, and `ConfusionMatrix` for a per-class breakdown of a
+classifier's predictions.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elahe-dastan/newborn/metrics"
+)
+
+func main() {
+	predicted := []int{1, 0, 1, 1, 0}
+	actual := []int{1, 0, 0, 1, 1}
+
+	fmt.Println(metrics.Accuracy(predicted, actual))
+	fmt.Println(metrics.ConfusionMatrix(predicted, actual))
+}
+```
+```
+0.6
+map[0:map[0:1 1:1] 1:map[0:1 1:2]]
+```
+
+# Preprocessing
+The `preprocessing` package helps prepare data before training: `TrainTestSplit` shuffles and
+splits features/labels into a train and a test set (deterministically, given a seed), and
+`Standardize`/`MinMaxScale` rescale features column by column.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elahe-dastan/newborn/preprocessing"
+)
+
+func main() {
+	features := [][]float64{{1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}}
+	labels := []int{0, 0, 0, 0, 0, 1, 1, 1, 1, 1}
+
+	trainX, trainY, testX, testY := preprocessing.TrainTestSplit(features, labels, 0.3, 42)
+	fmt.Println(len(trainX), len(trainY), len(testX), len(testY))
+
+	fmt.Println(preprocessing.MinMaxScale(features))
+}
+```
+```
+7 7 3 3
+[[0] [0.1111111111111111] [0.2222222222222222] [0.3333333333333333] [0.4444444444444444] [0.5555555555555556] [0.6666666666666666] [0.7777777777777778] [0.8888888888888888] [1]]
+```
