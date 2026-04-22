@@ -43,8 +43,62 @@ calculations of what is happening.
 
 [check here if you are interested in the math calculations](https://elahe-dastan.github.io/newborn/)
 
-In this repository I haven't implemented linear regression separately because linear regression is polynomial regression 
-with degree equal to 1 and lambda equal to 0
+Linear regression is really just polynomial regression with degree equal to 1 and lambda equal to 0, so
+`Polynomial` covers it, but `regression.Linear` is also provided as a small, dedicated type for the common
+case (deterministic zero-initialized weights instead of `Polynomial`'s random init).
+
+## Linear Regression
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elahe-dastan/newborn/regression"
+)
+
+func main() {
+	// y = 2x + 1
+	features := [][]float64{{1}, {2}, {3}, {4}, {5}}
+	values := []float64{3, 5, 7, 9, 11}
+
+	l := regression.NewLinear[float64]()
+	l.Train(features, values, 0.01, 10000)
+
+	fmt.Println(l.Predict([]float64{6}))
+}
+```
+```
+13.00000001230778
+```
+
+## Logistic Regression
+Logistic regression is used for binary classification: it fits `sigmoid(bias + weights . x)` as an
+estimate of `P(y=1|x)`, trained by gradient descent on cross-entropy loss.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elahe-dastan/newborn/regression"
+)
+
+func main() {
+	features := [][]float64{{-3}, {-2}, {-1}, {1}, {2}, {3}}
+	labels := []float64{0, 0, 0, 1, 1, 1}
+
+	l := regression.NewLogistic[float64]()
+	l.Train(features, labels, 0.1, 5000)
+
+	fmt.Println(l.Predict([]float64{5}))
+	fmt.Println(l.Predict([]float64{-5}))
+}
+```
+```
+1
+0
+```
 
 # K Nearest Neighbour
 This algorithm is used for classification, to choose a label for a new data the algorithm finds the k nearest data to it
