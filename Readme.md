@@ -141,6 +141,37 @@ func main() {
 0
 ```
 
+# K-Means Clustering
+K-Means is an unsupervised algorithm: given data with no labels, it partitions it into K groups by
+repeatedly assigning each point to its nearest centroid and then recomputing centroids as the mean of
+their assigned points (Lloyd's algorithm).
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elahe-dastan/newborn/cluster"
+)
+
+func main() {
+	data := [][]float64{
+		{0, 0}, {0.5, -0.5}, {-0.5, 0.5}, {0.2, 0.1},
+		{10, 10}, {10.5, 9.5}, {9.5, 10.5}, {10.2, 10.1},
+	}
+
+	m := cluster.New[float64](2)
+	assignments := m.Fit(data, 100)
+
+	fmt.Println(assignments)
+}
+```
+```
+[1 1 1 1 0 0 0 0]
+```
+(centroids are initialized from random data points, so which cluster id ends up `0` vs `1` varies
+between runs — the two groups will still end up in separate clusters)
+
 # Metrics
 The `metrics` package has a few small helpers for evaluating a trained model: `Accuracy` for
 classification, `MSE` for regression, and `ConfusionMatrix` for a per-class breakdown of a
