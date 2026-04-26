@@ -172,6 +172,41 @@ func main() {
 (centroids are initialized from random data points, so which cluster id ends up `0` vs `1` varies
 between runs — the two groups will still end up in separate clusters)
 
+# Naive Bayes
+Gaussian Naive Bayes is a simple probabilistic classifier: it assumes each feature is normally
+distributed within a class and independent of the other features (the "naive" assumption), then
+classifies a new point as whichever class has the highest posterior probability.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elahe-dastan/newborn/bayes"
+)
+
+func main() {
+	features := [][]float64{
+		{-1}, {0}, {1}, {-0.5}, {0.5},
+		{9}, {10}, {11}, {9.5}, {10.5},
+	}
+	labels := []string{
+		"low", "low", "low", "low", "low",
+		"high", "high", "high", "high", "high",
+	}
+
+	nb := bayes.New[float64, string]()
+	nb.Fit(features, labels)
+
+	fmt.Println(nb.Predict([]float64{0.2}))
+	fmt.Println(nb.Predict([]float64{9.8}))
+}
+```
+```
+low
+high
+```
+
 # Metrics
 The `metrics` package has a few small helpers for evaluating a trained model: `Accuracy` for
 classification, `MSE` for regression, and `ConfusionMatrix` for a per-class breakdown of a
