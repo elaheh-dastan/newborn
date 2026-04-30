@@ -70,6 +70,22 @@ func main() {
 	//fmt.Println(p.Bias)
 	//fmt.Println(p.Coefficients)
 
+	//l := regression.NewLinear[float64]()
+	//l.Train([][]float64{{1}, {2}, {3}, {4}, {5}}, []float64{3, 5, 7, 9, 11}, 0.01, 10000)
+	//fmt.Println(l.Predict([]float64{6}))
+
+	//lg := regression.NewLogistic[float64]()
+	//lg.Train([][]float64{{-3}, {-2}, {-1}, {1}, {2}, {3}}, []float64{0, 0, 0, 1, 1, 1}, 0.1, 5000)
+	//fmt.Println(lg.Predict([]float64{5}))
+
+	//km := cluster.New[float64](2)
+	//assignments := km.Fit([][]float64{{0, 0}, {0.5, -0.5}, {10, 10}, {10.5, 9.5}}, 100)
+	//fmt.Println(assignments)
+
+	//nb := bayes.New[float64, string]()
+	//nb.Fit([][]float64{{-1}, {0}, {1}, {9}, {10}, {11}}, []string{"low", "low", "low", "high", "high", "high"})
+	//fmt.Println(nb.Predict([]float64{0.2}))
+
 	headers, content := data.ReadCSVData("./knn/dataset_test.csv")
 	currentData := make([][]float64, len(content[headers[0]]))
 	for i := range currentData {
