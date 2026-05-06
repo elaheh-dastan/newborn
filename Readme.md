@@ -8,6 +8,16 @@ Requires Go 1.27+. The algorithms are implemented with generics: numeric data ca
 (anywhere a `numeric.Float` constraint is used), and `knn.KNN` can classify into any `comparable` label type,
 not just `int`.
 
+| Package         | What's in it                                   | Task                        |
+|-----------------|-------------------------------------------------|------------------------------|
+| `data`          | CSV reading, column parsing, scatter plotting    | I/O & visualization          |
+| `knn`           | K-Nearest Neighbours                             | classification               |
+| `regression`    | Polynomial, Linear, Logistic regression          | regression & classification  |
+| `cluster`       | K-Means                                          | clustering                   |
+| `bayes`         | Gaussian Naive Bayes                             | classification               |
+| `preprocessing` | Train/test split, standardization, min-max scale | data prep                    |
+| `metrics`       | Accuracy, MSE, confusion matrix                  | evaluation                   |
+
 # Reading Data And Picturing It
 One of the most basic capabilities you'll need for sure is to read data from a dataset and plot it if possible, most of 
 the times the dataset is a CSVDataset here is a sample of how to use this library
