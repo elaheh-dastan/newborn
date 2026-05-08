@@ -75,6 +75,22 @@ func TestKNN_PanicsOnMismatchedLengths(t *testing.T) {
 	})
 }
 
+func BenchmarkKNN(b *testing.B) {
+	currentData := make([][]float64, 1000)
+	labels := make([]int, len(currentData))
+	for i := range currentData {
+		currentData[i] = []float64{float64(i), float64(i * 2), float64(i % 7)}
+		labels[i] = i % 5
+	}
+
+	newData := []float64{500, 1000, 3}
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		KNN(currentData, labels, newData, 5)
+	}
+}
+
 func TestKNN_PanicsOnInvalidK(t *testing.T) {
 	currentData := [][]float64{{1}, {2}, {3}}
 	labels := []int{1, 2, 3}
