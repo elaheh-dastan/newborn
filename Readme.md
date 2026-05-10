@@ -18,6 +18,15 @@ not just `int`.
 | `preprocessing` | Train/test split, standardization, min-max scale | data prep                    |
 | `metrics`       | Accuracy, MSE, confusion matrix                  | evaluation                   |
 
+# Development
+```sh
+go build ./...
+go vet ./...
+go test ./... -race -cover
+golangci-lint run ./...
+```
+CI (`.github/workflows/ci.yml`) runs the same build/vet/test and lint steps on every push and pull request.
+
 # Reading Data And Picturing It
 One of the most basic capabilities you'll need for sure is to read data from a dataset and plot it if possible, most of 
 the times the dataset is a CSVDataset here is a sample of how to use this library
