@@ -4,7 +4,7 @@ import (
 	"math"
 	"math/rand/v2"
 
-	"github.com/elahe-dastan/newborn/numeric"
+	"github.com/elaheh-dastan/newborn/numeric"
 )
 
 type Polynomial[F numeric.Float] struct {

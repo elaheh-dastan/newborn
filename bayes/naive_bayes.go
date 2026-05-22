@@ -4,7 +4,7 @@ package bayes
 import (
 	"math"
 
-	"github.com/elahe-dastan/newborn/numeric"
+	"github.com/elaheh-dastan/newborn/numeric"
 )
 
 type classStats struct {

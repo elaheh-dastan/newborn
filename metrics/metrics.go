@@ -2,7 +2,7 @@
 // regression models.
 package metrics
 
-import "github.com/elahe-dastan/newborn/numeric"
+import "github.com/elaheh-dastan/newborn/numeric"
 
 // Accuracy returns the fraction of predicted labels that match the actual
 // labels.

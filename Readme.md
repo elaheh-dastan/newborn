@@ -1,4 +1,4 @@
-[![CI](https://github.com/elahe-dastan/newborn/actions/workflows/ci.yml/badge.svg)](https://github.com/elahe-dastan/newborn/actions/workflows/ci.yml)
+[![CI](https://github.com/elaheh-dastan/newborn/actions/workflows/ci.yml/badge.svg)](https://github.com/elaheh-dastan/newborn/actions/workflows/ci.yml)
 # Introduction
 This repository is really simple and small I tried to put only basic and most frequently ML algorithms in it, I'm going
 to explain all the algorithms implemented in this repository, how you can use them and even the math calculation behind
@@ -36,7 +36,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/elahe-dastan/newborn/data"
+	"github.com/elaheh-dastan/newborn/data"
 )
 
 func main() {
@@ -60,7 +60,7 @@ nonlinear regression, regression is used in both predicting a value and classifi
 Let's talk a little deeper about regression, we want to fit a line or curve to a set of data.I'm going to show the math
 calculations of what is happening.
 
-[check here if you are interested in the math calculations](https://elahe-dastan.github.io/newborn/)
+[check here if you are interested in the math calculations](https://elaheh-dastan.github.io/newborn/)
 
 Linear regression is really just polynomial regression with degree equal to 1 and lambda equal to 0, so
 `Polynomial` covers it, but `regression.Linear` is also provided as a small, dedicated type for the common
@@ -73,7 +73,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/elahe-dastan/newborn/regression"
+	"github.com/elaheh-dastan/newborn/regression"
 )
 
 func main() {
@@ -100,7 +100,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/elahe-dastan/newborn/regression"
+	"github.com/elaheh-dastan/newborn/regression"
 )
 
 func main() {
@@ -128,8 +128,8 @@ package main
 
 import (
 	"fmt"
-	"github.com/elahe-dastan/newborn/data"
-	"github.com/elahe-dastan/newborn/knn"
+	"github.com/elaheh-dastan/newborn/data"
+	"github.com/elaheh-dastan/newborn/knn"
 	"strconv"
 )
 
@@ -170,7 +170,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/elahe-dastan/newborn/cluster"
+	"github.com/elaheh-dastan/newborn/cluster"
 )
 
 func main() {
@@ -201,7 +201,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/elahe-dastan/newborn/bayes"
+	"github.com/elaheh-dastan/newborn/bayes"
 )
 
 func main() {
@@ -236,7 +236,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/elahe-dastan/newborn/metrics"
+	"github.com/elaheh-dastan/newborn/metrics"
 )
 
 func main() {
@@ -262,7 +262,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/elahe-dastan/newborn/preprocessing"
+	"github.com/elaheh-dastan/newborn/preprocessing"
 )
 
 func main() {

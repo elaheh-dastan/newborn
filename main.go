@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/elahe-dastan/newborn/data"
-	"github.com/elahe-dastan/newborn/knn"
+	"github.com/elaheh-dastan/newborn/data"
+	"github.com/elaheh-dastan/newborn/knn"
 )
 
 func main() {

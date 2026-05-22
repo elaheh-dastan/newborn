@@ -3,7 +3,7 @@ package knn
 import (
 	"math"
 
-	"github.com/elahe-dastan/newborn/numeric"
+	"github.com/elaheh-dastan/newborn/numeric"
 )
 
 // KNN classifies newData by finding the k nearest neighbours to it among

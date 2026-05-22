@@ -6,7 +6,7 @@ import (
 	"math"
 	"math/rand/v2"
 
-	"github.com/elahe-dastan/newborn/numeric"
+	"github.com/elaheh-dastan/newborn/numeric"
 )
 
 // TrainTestSplit shuffles features/labels together (deterministically, given

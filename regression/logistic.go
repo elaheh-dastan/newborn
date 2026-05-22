@@ -3,7 +3,7 @@ package regression
 import (
 	"math"
 
-	"github.com/elahe-dastan/newborn/numeric"
+	"github.com/elaheh-dastan/newborn/numeric"
 )
 
 // Logistic is a binary logistic regression classifier: predicts

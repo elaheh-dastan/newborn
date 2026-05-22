@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/elahe-dastan/newborn/metrics"
+	"github.com/elaheh-dastan/newborn/metrics"
 )
 
 func TestAccuracy(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/elahe-dastan/newborn/data"
+	"github.com/elaheh-dastan/newborn/data"
 )
 
 func TestReadCSVData(t *testing.T) {

@@ -1,6 +1,6 @@
 package regression
 
-import "github.com/elahe-dastan/newborn/numeric"
+import "github.com/elaheh-dastan/newborn/numeric"
 
 // Linear is a multivariate linear regression model: y = Bias + Weights . x,
 // trained by gradient descent on mean squared error.

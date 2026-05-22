@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/elahe-dastan/newborn/preprocessing"
+	"github.com/elaheh-dastan/newborn/preprocessing"
 )
 
 func TestTrainTestSplit(t *testing.T) {

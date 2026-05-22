@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/elahe-dastan/newborn/bayes"
+	"github.com/elaheh-dastan/newborn/bayes"
 )
 
 func TestGaussianNB(t *testing.T) {

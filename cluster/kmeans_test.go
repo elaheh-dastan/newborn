@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/elahe-dastan/newborn/cluster"
+	"github.com/elaheh-dastan/newborn/cluster"
 )
 
 func TestKMeans_Fit(t *testing.T) {
