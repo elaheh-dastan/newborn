@@ -1,4 +1,7 @@
 [![CI](https://github.com/elaheh-dastan/newborn/actions/workflows/ci.yml/badge.svg)](https://github.com/elaheh-dastan/newborn/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/elaheh-dastan/newborn.svg)](https://pkg.go.dev/github.com/elaheh-dastan/newborn)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/elaheh-dastan/newborn)](go.mod)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 # Introduction
 This repository is really simple and small I tried to put only basic and most frequently ML algorithms in it, I'm going
 to explain all the algorithms implemented in this repository, how you can use them and even the math calculation behind
