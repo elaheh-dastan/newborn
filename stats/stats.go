@@ -1,7 +1,11 @@
 // Package stats provides basic descriptive statistics.
 package stats
 
-import "github.com/elaheh-dastan/newborn/numeric"
+import (
+	"math"
+
+	"github.com/elaheh-dastan/newborn/numeric"
+)
 
 // Sum returns the sum of data.
 func Sum[F numeric.Float](data []F) F {
@@ -40,4 +44,25 @@ func Max[F numeric.Float](data []F) F {
 		}
 	}
 	return m
+}
+
+// Variance returns the population variance of data.
+func Variance[F numeric.Float](data []F) float64 {
+	if len(data) == 0 {
+		return 0
+	}
+
+	mean := Mean(data)
+	sum := 0.0
+	for _, v := range data {
+		d := float64(v) - mean
+		sum += d * d
+	}
+
+	return sum / float64(len(data))
+}
+
+// StdDev returns the population standard deviation of data.
+func StdDev[F numeric.Float](data []F) float64 {
+	return math.Sqrt(Variance(data))
 }
