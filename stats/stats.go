@@ -3,6 +3,7 @@ package stats
 
 import (
 	"math"
+	"sort"
 
 	"github.com/elaheh-dastan/newborn/numeric"
 )
@@ -65,4 +66,17 @@ func Variance[F numeric.Float](data []F) float64 {
 // StdDev returns the population standard deviation of data.
 func StdDev[F numeric.Float](data []F) float64 {
 	return math.Sqrt(Variance(data))
+}
+
+// Median returns the median of data. Panics if data is empty.
+func Median[F numeric.Float](data []F) float64 {
+	sorted := append([]F(nil), data...)
+	sort.Slice(sorted, func(i, j int) bool { return sorted[i] < sorted[j] })
+
+	n := len(sorted)
+	if n%2 == 1 {
+		return float64(sorted[n/2])
+	}
+
+	return (float64(sorted[n/2-1]) + float64(sorted[n/2])) / 2
 }
