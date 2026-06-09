@@ -3,7 +3,7 @@ package stats
 
 import (
 	"math"
-	"sort"
+	"slices"
 
 	"github.com/elaheh-dastan/newborn/numeric"
 )
@@ -71,7 +71,7 @@ func StdDev[F numeric.Float](data []F) float64 {
 // Median returns the median of data. Panics if data is empty.
 func Median[F numeric.Float](data []F) float64 {
 	sorted := append([]F(nil), data...)
-	sort.Slice(sorted, func(i, j int) bool { return sorted[i] < sorted[j] })
+	slices.Sort(sorted)
 
 	n := len(sorted)
 	if n%2 == 1 {
