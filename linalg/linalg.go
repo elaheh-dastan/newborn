@@ -64,3 +64,48 @@ func Scale[F numeric.Float](a []F, s F) []F {
 
 	return result
 }
+
+// Transpose returns the transpose of matrix a.
+func Transpose[F numeric.Float](a [][]F) [][]F {
+	if len(a) == 0 {
+		return nil
+	}
+
+	rows := len(a)
+	cols := len(a[0])
+
+	result := make([][]F, cols)
+	for j := range result {
+		result[j] = make([]F, rows)
+		for i := range result[j] {
+			result[j][i] = a[i][j]
+		}
+	}
+
+	return result
+}
+
+// MatMul returns the matrix product a*b.
+func MatMul[F numeric.Float](a [][]F, b [][]F) [][]F {
+	if len(a) == 0 || len(b) == 0 || len(a[0]) != len(b) {
+		panic("incompatible matrix dimensions")
+	}
+
+	rows := len(a)
+	inner := len(b)
+	cols := len(b[0])
+
+	result := make([][]F, rows)
+	for i := range result {
+		result[i] = make([]F, cols)
+		for j := range result[i] {
+			var sum F
+			for k := 0; k < inner; k++ {
+				sum += a[i][k] * b[k][j]
+			}
+			result[i][j] = sum
+		}
+	}
+
+	return result
+}
