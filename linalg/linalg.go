@@ -100,7 +100,7 @@ func MatMul[F numeric.Float](a [][]F, b [][]F) [][]F {
 		result[i] = make([]F, cols)
 		for j := range result[i] {
 			var sum F
-			for k := 0; k < inner; k++ {
+			for k := range inner {
 				sum += a[i][k] * b[k][j]
 			}
 			result[i][j] = sum
