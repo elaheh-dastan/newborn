@@ -1,8 +1,7 @@
 package knn
 
 import (
-	"math"
-
+	"github.com/elaheh-dastan/newborn/distance"
 	"github.com/elaheh-dastan/newborn/numeric"
 )
 
@@ -21,7 +20,7 @@ func KNN[F numeric.Float, L comparable](currentData [][]F, labels []L, newData [
 	distances := make([]float64, len(currentData))
 
 	for i := range distances {
-		distances[i] = euclideanDistance(currentData[i], newData)
+		distances[i] = distance.Euclidean(currentData[i], newData)
 	}
 
 	insertionSort(distances, labels)
@@ -29,21 +28,6 @@ func KNN[F numeric.Float, L comparable](currentData [][]F, labels []L, newData [
 	firstK := labels[:k]
 
 	return mode(firstK)
-}
-
-func euclideanDistance[F numeric.Float](first []F, second []F) float64 {
-	if len(first) != len(second) {
-		panic("number of features of data should be the same")
-	}
-
-	sumSquaredDistance := float64(0)
-
-	for i := range first {
-		d := float64(first[i] - second[i])
-		sumSquaredDistance += d * d
-	}
-
-	return math.Sqrt(sumSquaredDistance)
 }
 
 func insertionSort[L any](distances []float64, labels []L) {
