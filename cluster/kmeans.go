@@ -2,9 +2,9 @@
 package cluster
 
 import (
-	"math"
 	"math/rand/v2"
 
+	"github.com/elaheh-dastan/newborn/distance"
 	"github.com/elaheh-dastan/newborn/numeric"
 )
 
@@ -29,13 +29,13 @@ func (m *KMeans[F]) Fit(data [][]F, maxIters int) []int {
 
 	m.Centroids = make([][]F, m.K)
 	perm := rand.Perm(len(data))
-	for i := 0; i < m.K; i++ {
+	for i := range m.K {
 		m.Centroids[i] = append([]F(nil), data[perm[i]]...)
 	}
 
 	assignments := make([]int, len(data))
 
-	for iter := 0; iter < maxIters; iter++ {
+	for iter := range maxIters {
 		changed := false
 
 		for i, point := range data {
@@ -83,10 +83,10 @@ func (m *KMeans[F]) Fit(data [][]F, maxIters int) []int {
 // Predict returns the index of the centroid closest to point.
 func (m *KMeans[F]) Predict(point []F) int {
 	best := 0
-	bestDist := euclideanDistance(m.Centroids[0], point)
+	bestDist := distance.Euclidean(m.Centroids[0], point)
 
 	for i := 1; i < len(m.Centroids); i++ {
-		d := euclideanDistance(m.Centroids[i], point)
+		d := distance.Euclidean(m.Centroids[i], point)
 		if d < bestDist {
 			bestDist = d
 			best = i
@@ -94,13 +94,4 @@ func (m *KMeans[F]) Predict(point []F) int {
 	}
 
 	return best
-}
-
-func euclideanDistance[F numeric.Float](first []F, second []F) float64 {
-	sumSquaredDistance := float64(0)
-	for i := range first {
-		d := float64(first[i] - second[i])
-		sumSquaredDistance += d * d
-	}
-	return math.Sqrt(sumSquaredDistance)
 }
