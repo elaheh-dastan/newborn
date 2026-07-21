@@ -24,8 +24,10 @@ func (l *Linear[F]) Predict(features []F) F {
 }
 
 // Train fits Bias and Weights to features/values using batch gradient
-// descent on mean squared error, for the given number of steps.
-func (l *Linear[F]) Train(features [][]F, values []F, learningRate F, steps int) {
+// descent on mean squared error, for the given number of steps. lambda is
+// the L2 (Ridge) regularization strength; pass 0 for plain linear
+// regression.
+func (l *Linear[F]) Train(features [][]F, values []F, learningRate F, steps int, lambda F) {
 	if len(features) != len(values) {
 		panic("number of data and number of values should be the same")
 	}
@@ -34,7 +36,7 @@ func (l *Linear[F]) Train(features [][]F, values []F, learningRate F, steps int)
 
 	m := F(len(features))
 
-	for step := 0; step < steps; step++ {
+	for range steps {
 		dBias := F(0)
 		dWeights := make([]F, len(l.Weights))
 
@@ -48,7 +50,7 @@ func (l *Linear[F]) Train(features [][]F, values []F, learningRate F, steps int)
 
 		l.Bias -= learningRate * dBias / m
 		for j := range l.Weights {
-			l.Weights[j] -= learningRate * dWeights[j] / m
+			l.Weights[j] -= learningRate * (dWeights[j] + lambda*l.Weights[j]) / m
 		}
 	}
 }

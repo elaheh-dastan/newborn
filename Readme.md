@@ -85,7 +85,7 @@ func main() {
 	values := []float64{3, 5, 7, 9, 11}
 
 	l := regression.NewLinear[float64]()
-	l.Train(features, values, 0.01, 10000)
+	l.Train(features, values, 0.01, 10000, 0) // last arg is the Ridge (L2) regularization strength
 
 	fmt.Println(l.Predict([]float64{6}))
 }

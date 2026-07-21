@@ -71,7 +71,7 @@ func main() {
 	//fmt.Println(p.Coefficients)
 
 	//l := regression.NewLinear[float64]()
-	//l.Train([][]float64{{1}, {2}, {3}, {4}, {5}}, []float64{3, 5, 7, 9, 11}, 0.01, 10000)
+	//l.Train([][]float64{{1}, {2}, {3}, {4}, {5}}, []float64{3, 5, 7, 9, 11}, 0.01, 10000, 0)
 	//fmt.Println(l.Predict([]float64{6}))
 
 	//lg := regression.NewLogistic[float64]()
