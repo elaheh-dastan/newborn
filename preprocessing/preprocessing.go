@@ -99,6 +99,45 @@ func Standardize[F numeric.Float](data [][]F) [][]F {
 	return result
 }
 
+// KFold splits n items into k roughly-equal folds (shuffled deterministically
+// given seed) and returns, for each fold, the training indices (every other
+// fold) and the validation indices (that fold), so a caller can index its
+// own features/labels slices for cross-validation.
+func KFold(n int, k int, seed uint64) [][2][]int {
+	if k <= 1 || k > n {
+		panic("k must be between 2 and n")
+	}
+
+	indices := make([]int, n)
+	for i := range indices {
+		indices[i] = i
+	}
+
+	r := rand.New(rand.NewPCG(seed, seed))
+	r.Shuffle(n, func(i, j int) {
+		indices[i], indices[j] = indices[j], indices[i]
+	})
+
+	folds := make([][]int, k)
+	for i, idx := range indices {
+		folds[i%k] = append(folds[i%k], idx)
+	}
+
+	result := make([][2][]int, k)
+	for i := range folds {
+		var train []int
+		for j, fold := range folds {
+			if j == i {
+				continue
+			}
+			train = append(train, fold...)
+		}
+		result[i] = [2][]int{train, folds[i]}
+	}
+
+	return result
+}
+
 // MinMaxScale returns a copy of data scaled per column into the [0, 1] range.
 func MinMaxScale[F numeric.Float](data [][]F) [][]F {
 	if len(data) == 0 {
