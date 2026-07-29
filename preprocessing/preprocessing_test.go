@@ -32,6 +32,35 @@ func TestTrainTestSplit(t *testing.T) {
 	assert.Equal(t, trainX, trainX2)
 }
 
+func TestKFold(t *testing.T) {
+	folds := preprocessing.KFold(10, 5, 7)
+
+	assert.Len(t, folds, 5)
+
+	seen := make(map[int]int)
+	for _, fold := range folds {
+		train, val := fold[0], fold[1]
+
+		assert.Len(t, val, 2)
+		assert.Len(t, train, 8)
+
+		trainSet := make(map[int]bool, len(train))
+		for _, idx := range train {
+			trainSet[idx] = true
+		}
+		for _, idx := range val {
+			assert.False(t, trainSet[idx], "index %d in both train and validation", idx)
+			seen[idx]++
+		}
+	}
+
+	// every index must appear in exactly one fold's validation set
+	assert.Len(t, seen, 10)
+	for idx, count := range seen {
+		assert.Equal(t, 1, count, "index %d", idx)
+	}
+}
+
 func TestStandardize(t *testing.T) {
 	data := [][]float64{{1, 10}, {2, 20}, {3, 30}}
 
