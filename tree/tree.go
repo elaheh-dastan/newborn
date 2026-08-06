@@ -62,3 +62,54 @@ func majorityLabel[L comparable](labels []L) L {
 
 	return best
 }
+
+type split[F numeric.Float] struct {
+	feature   int
+	threshold F
+	gain      float64
+}
+
+// bestSplit searches, over every feature and every distinct value of that
+// feature seen in the data, for the (feature, threshold <=) split that
+// maximizes the reduction in Gini impurity. found is false if no split
+// improves on the parent's impurity (e.g. all rows are identical).
+func bestSplit[F numeric.Float, L comparable](features [][]F, labels []L) (split[F], bool) {
+	parentImpurity := gini(labels)
+	numFeatures := len(features[0])
+
+	best := split[F]{}
+	found := false
+
+	for j := range numFeatures {
+		thresholds := make(map[F]bool)
+		for _, row := range features {
+			thresholds[row[j]] = true
+		}
+
+		for threshold := range thresholds {
+			var leftLabels, rightLabels []L
+			for i, row := range features {
+				if row[j] <= threshold {
+					leftLabels = append(leftLabels, labels[i])
+				} else {
+					rightLabels = append(rightLabels, labels[i])
+				}
+			}
+
+			if len(leftLabels) == 0 || len(rightLabels) == 0 {
+				continue
+			}
+
+			weightedImpurity := (float64(len(leftLabels))*gini(leftLabels) +
+				float64(len(rightLabels))*gini(rightLabels)) / float64(len(labels))
+			gain := parentImpurity - weightedImpurity
+
+			if gain > best.gain {
+				best = split[F]{feature: j, threshold: threshold, gain: gain}
+				found = true
+			}
+		}
+	}
+
+	return best, found
+}
