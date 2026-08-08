@@ -113,3 +113,42 @@ func bestSplit[F numeric.Float, L comparable](features [][]F, labels []L) (split
 
 	return best, found
 }
+
+func build[F numeric.Float, L comparable](features [][]F, labels []L, depth int, maxDepth int) *node[F, L] {
+	if depth >= maxDepth || gini(labels) == 0 {
+		return &node[F, L]{isLeaf: true, label: majorityLabel(labels)}
+	}
+
+	s, found := bestSplit(features, labels)
+	if !found {
+		return &node[F, L]{isLeaf: true, label: majorityLabel(labels)}
+	}
+
+	var leftFeatures, rightFeatures [][]F
+	var leftLabels, rightLabels []L
+	for i, row := range features {
+		if row[s.feature] <= s.threshold {
+			leftFeatures = append(leftFeatures, row)
+			leftLabels = append(leftLabels, labels[i])
+		} else {
+			rightFeatures = append(rightFeatures, row)
+			rightLabels = append(rightLabels, labels[i])
+		}
+	}
+
+	return &node[F, L]{
+		feature:   s.feature,
+		threshold: s.threshold,
+		left:      build(leftFeatures, leftLabels, depth+1, maxDepth),
+		right:     build(rightFeatures, rightLabels, depth+1, maxDepth),
+	}
+}
+
+// Fit grows the tree from features/labels.
+func (t *DecisionTree[F, L]) Fit(features [][]F, labels []L) {
+	if len(features) != len(labels) {
+		panic("features and labels must have the same length")
+	}
+
+	t.root = build(features, labels, 0, t.maxDepth)
+}
