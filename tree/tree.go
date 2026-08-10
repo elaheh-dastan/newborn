@@ -152,3 +152,17 @@ func (t *DecisionTree[F, L]) Fit(features [][]F, labels []L) {
 
 	t.root = build(features, labels, 0, t.maxDepth)
 }
+
+// Predict returns the predicted label for a single row of features.
+func (t *DecisionTree[F, L]) Predict(features []F) L {
+	n := t.root
+	for !n.isLeaf {
+		if features[n.feature] <= n.threshold {
+			n = n.left
+		} else {
+			n = n.right
+		}
+	}
+
+	return n.label
+}
