@@ -18,8 +18,12 @@ not just `int`.
 | `regression`    | Polynomial, Linear, Logistic regression          | regression & classification  |
 | `cluster`       | K-Means                                          | clustering                   |
 | `bayes`         | Gaussian Naive Bayes                             | classification               |
-| `preprocessing` | Train/test split, standardization, min-max scale | data prep                    |
+| `preprocessing` | Train/test split, k-fold, standardization, min-max scale | data prep            |
 | `metrics`       | Accuracy, MSE, confusion matrix                  | evaluation                   |
+| `tree`          | Decision Tree (CART, Gini impurity)              | classification                |
+| `stats`         | Mean, variance, median, covariance, correlation  | descriptive statistics       |
+| `linalg`        | Vector/matrix ops: dot, norm, transpose, matmul  | linear algebra                |
+| `distance`      | Euclidean, Manhattan, Cosine                     | shared by knn/cluster         |
 
 # Development
 ```sh
