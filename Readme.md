@@ -233,6 +233,35 @@ low
 high
 ```
 
+# Decision Tree
+A decision tree classifies by asking a sequence of "is feature j <= threshold?" questions, each one
+chosen (greedily, via Gini impurity) to best separate the classes seen so far. `maxDepth` bounds how
+many questions deep the tree can go.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elaheh-dastan/newborn/tree"
+)
+
+func main() {
+	features := [][]float64{{1}, {2}, {3}, {8}, {9}, {10}}
+	labels := []string{"low", "low", "low", "high", "high", "high"}
+
+	dt := tree.New[float64, string](3)
+	dt.Fit(features, labels)
+
+	fmt.Println(dt.Predict([]float64{2.5}))
+	fmt.Println(dt.Predict([]float64{9.5}))
+}
+```
+```
+low
+high
+```
+
 # Metrics
 The `metrics` package has a few small helpers for evaluating a trained model: `Accuracy` for
 classification, `MSE` for regression, and `ConfusionMatrix` for a per-class breakdown of a
