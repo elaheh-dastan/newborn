@@ -315,3 +315,83 @@ func main() {
 7 7 3 3
 [[0] [0.1111111111111111] [0.2222222222222222] [0.3333333333333333] [0.4444444444444444] [0.5555555555555556] [0.6666666666666666] [0.7777777777777778] [0.8888888888888888] [1]]
 ```
+`preprocessing.KFold(n, k, seed)` is also available for k-fold cross-validation: it returns, for each of
+the k folds, the training indices and the held-out validation indices into your own features/labels slices.
+
+# Statistics
+The `stats` package has the descriptive statistics you'd reach for before modeling anything: `Mean`,
+`Variance`, `StdDev`, `Median`, `Covariance` and `Correlation`.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elaheh-dastan/newborn/stats"
+)
+
+func main() {
+	data := []float64{2, 4, 4, 4, 5, 5, 7, 9}
+
+	fmt.Println(stats.Mean(data))
+	fmt.Println(stats.StdDev(data))
+	fmt.Println(stats.Median(data))
+}
+```
+```
+5
+2
+4.5
+```
+
+# Linear Algebra
+The `linalg` package has the vector/matrix operations the other packages (and your own code) build on:
+`Dot`, `Norm`, `Add`, `Sub`, `Scale` for vectors, and `Transpose`, `MatMul` for matrices.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elaheh-dastan/newborn/linalg"
+)
+
+func main() {
+	a := []float64{1, 2, 3}
+	b := []float64{4, 5, 6}
+
+	fmt.Println(linalg.Dot(a, b))
+	fmt.Println(linalg.Norm(a))
+	fmt.Println(linalg.MatMul([][]float64{{1, 2}, {3, 4}}, [][]float64{{5, 6}, {7, 8}}))
+}
+```
+```
+32
+3.7416573867739413
+[[19 22] [43 50]]
+```
+
+# Distance Metrics
+The `distance` package has the metrics `knn` and `cluster` use internally, exposed for your own use:
+`Euclidean`, `Manhattan` and `Cosine`.
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/elaheh-dastan/newborn/distance"
+)
+
+func main() {
+	a := []float64{0, 0}
+	b := []float64{3, 4}
+
+	fmt.Println(distance.Euclidean(a, b))
+	fmt.Println(distance.Manhattan(a, b))
+}
+```
+```
+5
+7
+```
