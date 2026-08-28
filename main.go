@@ -86,6 +86,14 @@ func main() {
 	//nb.Fit([][]float64{{-1}, {0}, {1}, {9}, {10}, {11}}, []string{"low", "low", "low", "high", "high", "high"})
 	//fmt.Println(nb.Predict([]float64{0.2}))
 
+	//dt := tree.New[float64, string](3)
+	//dt.Fit([][]float64{{1}, {2}, {3}, {8}, {9}, {10}}, []string{"low", "low", "low", "high", "high", "high"})
+	//fmt.Println(dt.Predict([]float64{2.5}))
+
+	//fmt.Println(stats.Mean([]float64{2, 4, 4, 4, 5, 5, 7, 9}))
+	//fmt.Println(linalg.Dot([]float64{1, 2, 3}, []float64{4, 5, 6}))
+	//fmt.Println(distance.Manhattan([]float64{0, 0}, []float64{3, 4}))
+
 	headers, content := data.ReadCSVData("./knn/dataset_test.csv")
 	currentData := make([][]float64, len(content[headers[0]]))
 	for i := range currentData {
